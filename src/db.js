@@ -15,6 +15,9 @@ const pool = mysql.createPool({
   // MySQL 8 uses caching_sha2_password. On a local development database,
   // allow mysql2 to request the server key; never enable this for remote hosts.
   allowPublicKeyRetrieval: isLocalDatabase,
+  // TiDB Cloud requires encrypted connections. Set DB_SSL=true only for the
+  // hosted database; its certificate is trusted by Node's built-in CA list.
+  ssl: process.env.DB_SSL === 'true' ? { minVersion: 'TLSv1.2' } : undefined,
   charset: 'utf8mb4',
   dateStrings: true
 });
